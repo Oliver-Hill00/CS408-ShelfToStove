@@ -30,7 +30,7 @@ block content
             .d-flex.gap-2
               a.btn.btn-outline-secondary(href=`/recipes/${recipe.id}` aria-label=`View ${recipe.title}`) View
               form(method='post' action=`/recipes/${recipe.id}/add-missing`)
-                button.btn.btn-outline-secondary(type='submit' disabled=recipe.match_pct === 100) Add Missing
+                button.btn.btn-outline-secondary(type='submit' disabled=recipe.match_pct === 100 aria-label=`Add missing ingredients for ${recipe.title} to the shopping list`) Add Missing
     else
       p.text-body-secondary No recipes reach a #{minMatch}% match. Try a lower minimum, or add items to your pantry.
 

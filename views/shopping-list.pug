@@ -15,16 +15,16 @@ block content
       .row.g-2.align-items-start.ingredient-row
         .col-12.col-md-6
           label.form-label.small.fw-semibold(for='item-name') Item
-          input#item-name.form-control.ingredient-name(type='text' name='name' value=values.name list='ingredient-names' autocomplete='off' maxlength='60' placeholder='Start typing an ingredient…' class=invalid('name'))
-          +errorText(errors.name)
+          input#item-name.form-control.ingredient-name(type='text' name='name' value=values.name list='ingredient-names' autocomplete='off' maxlength='60' placeholder='Start typing an ingredient…' class=invalid('name') aria-invalid=ariaInvalid(errors.name) aria-describedby=describedBy(errors.name, 'item-name'))
+          +errorText(errors.name, 'item-name')
         .col-6.col-md-2
           label.form-label.small.fw-semibold(for='item-quantity') Quantity
-          input#item-quantity.form-control(type='number' name='quantity' value=values.quantity min='0' step='any' placeholder='Optional' class=invalid('quantity'))
-          +errorText(errors.quantity)
+          input#item-quantity.form-control(type='number' name='quantity' value=values.quantity min='0' step='any' placeholder='Optional' class=invalid('quantity') aria-invalid=ariaInvalid(errors.quantity) aria-describedby=describedBy(errors.quantity, 'item-quantity'))
+          +errorText(errors.quantity, 'item-quantity')
         .col-6.col-md-2
           label.form-label.small.fw-semibold(for='item-unit') Unit
-          +unitSelect(values.unit)(id='item-unit' name='unit' class=invalid('unit'))
-          +errorText(errors.unit)
+          +unitSelect(values.unit)(id='item-unit' name='unit' class=invalid('unit') aria-invalid=ariaInvalid(errors.unit) aria-describedby=describedBy(errors.unit, 'item-unit'))
+          +errorText(errors.unit, 'item-unit')
         .col-12.col-md-2.d-grid
           span.form-label.small.d-none.d-md-block &nbsp;
           button.btn.btn-primary(type='submit') Add to List

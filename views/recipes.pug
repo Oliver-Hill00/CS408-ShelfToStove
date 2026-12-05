@@ -20,7 +20,7 @@ block content
                 span.badge.text-bg-secondary.me-2= recipe.category
                 span.small.text-body-secondary Total: #{recipe.total_minutes} min
               .card-footer.bg-transparent.border-0.pb-3
-                a.btn.btn-outline-secondary.stretched-link(href=`/recipes/${recipe.id}`) View Recipe
+                a.btn.btn-outline-secondary.stretched-link(href=`/recipes/${recipe.id}` aria-label=`View Recipe: ${recipe.title}`) View Recipe
 
       if totalPages > 1
         nav.mt-4(aria-label='Recipe pages')

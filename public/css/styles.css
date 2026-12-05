@@ -8,6 +8,37 @@
 
 body { background: var(--sts-cream); }
 
+/* Contrast: Bootstrap's default blue, grey, and red are tuned for white and fall just under the 4.5:1
+   WCAG AA minimum on the cream page and grey form cards (4.18-4.45). These darker shades of the same
+   colors measure 5.65-6.16 on cream, grey, and white. */
+:root {
+  --bs-link-color: #0a58ca;
+  --bs-link-color-rgb: 10, 88, 202;
+  --bs-link-hover-color: #084298;
+  --bs-link-hover-color-rgb: 8, 66, 152;
+  --bs-secondary-rgb: 92, 99, 106; /* #5c636a: footer links and grey badges */
+  --bs-form-invalid-color: #b02a37;
+  --bs-form-invalid-border-color: #b02a37;
+}
+.btn-outline-secondary {
+  --bs-btn-color: #5c636a;
+  --bs-btn-border-color: #5c636a;
+  --bs-btn-hover-bg: #5c636a;
+  --bs-btn-hover-border-color: #5c636a;
+  --bs-btn-active-bg: #5c636a;
+  --bs-btn-active-border-color: #5c636a;
+  --bs-btn-disabled-color: #5c636a;
+  --bs-btn-disabled-border-color: #5c636a;
+}
+.btn-outline-danger {
+  --bs-btn-color: #b02a37;
+  --bs-btn-border-color: #b02a37;
+  --bs-btn-hover-bg: #b02a37;
+  --bs-btn-hover-border-color: #b02a37;
+  --bs-btn-active-bg: #b02a37;
+  --bs-btn-active-border-color: #b02a37;
+}
+
 .text-tomato { color: var(--sts-tomato); }
 
 /* Hero */

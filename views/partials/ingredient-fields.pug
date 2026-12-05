@@ -17,7 +17,7 @@ mixin ingredientDatalist()
     each known in knownIngredients
       option(value=known.name data-measure=known.measure_type)
 
-//- An error message under a field, if there is one
-mixin errorText(message)
+//- An error message under a field, if there is one. key gives it the id the field's aria-describedby points to.
+mixin errorText(message, key)
   if message
-    .invalid-feedback.d-block= message
+    .invalid-feedback.d-block(id=errorId(key))= message

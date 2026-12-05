@@ -44,7 +44,7 @@ test("Home shows counts and expiring items from the database", async () => {
 });
 
 test("Browse Recipes shows 12 per page and pages through all 15", async () => {
-  const cards = (html) => (html.match(/View Recipe/g) || []).length;
+  const cards = (html) => (html.match(/>View Recipe</g) || []).length;
   const first = await getPage("/recipes");
   const second = await getPage("/recipes?page=2");
   assert.strictEqual(cards(first.html), 12);

@@ -22,8 +22,15 @@ test("My Pantry lists items sorted by expiration date, with Soon and Expired bad
   const order = ["spinach", "milk", "eggs", "spaghetti"].map((name) => html.indexOf(`<td>${name}</td>`));
   assert.ok(order.every((position, i) => position > 0 && (i === 0 || position > order[i - 1])), `order ${order}`);
   assert.match(html, /<td>spinach<\/td>(?:(?!<\/tr>)[\s\S])*Soon/);
-  assert.match(html, /<td>soy sauce<\/td><td>—<\/td><td>—<\/td><td>Yes<\/td>/); // staple
+  // staple: no amount, Unit "—", Staple "Yes"; on phones a Staple badge replaces those two columns
+  assert.match(html, /<td>soy sauce<span class="badge text-bg-secondary ms-1 d-sm-none">Staple<\/span><\/td><td>—<\/td><td class="d-none d-sm-table-cell">—<\/td><td class="d-none d-sm-table-cell">Yes<\/td>/);
   assert.match(html, /<datalist id="ingredient-names">/);
+});
+
+test("on phones the unit shows beside the quantity, since the Unit column is hidden", async () => {
+  const html = await getPage("/pantry");
+  assert.match(html, /<th class="d-none d-sm-table-cell" scope="col">Unit<\/th>/);
+  assert.match(html, /<td>milk<\/td><td>2<span class="d-sm-none"> L<\/span><\/td><td class="d-none d-sm-table-cell">L<\/td>/);
 });
 
 test("adding an item converts it to base units and shows it", async () => {

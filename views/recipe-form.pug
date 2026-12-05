@@ -5,7 +5,7 @@ include partials/ingredient-fields
 
 mixin fieldError(key)
   if errors[key]
-    .invalid-feedback.d-block= errors[key]
+    .invalid-feedback.d-block(id=errorId(key))= errors[key]
 
 mixin ingredientRow(ingredient, i)
   - const key = (field) => `ingredients[${i}].${field}`;
@@ -13,15 +13,15 @@ mixin ingredientRow(ingredient, i)
   .row.g-2.align-items-start.mb-2.ingredient-row
     .col-12.col-md-6
       label.visually-hidden(for=`ingredient-${i}-name`) Ingredient
-      input.form-control.ingredient-name(id=`ingredient-${i}-name` type='text' name=`ingredients[${i}][name]` value=ingredient.name placeholder='Ingredient name' list='ingredient-names' autocomplete='off' class=invalid('name'))
+      input.form-control.ingredient-name(id=`ingredient-${i}-name` type='text' name=`ingredients[${i}][name]` value=ingredient.name placeholder='Ingredient name' list='ingredient-names' autocomplete='off' class=invalid('name') aria-invalid=ariaInvalid(errors[key('name')]) aria-describedby=describedBy(errors[key('name')], key('name')))
       +fieldError(key('name'))
     .col-5.col-md-2
       label.visually-hidden(for=`ingredient-${i}-quantity`) Quantity
-      input.form-control(id=`ingredient-${i}-quantity` type='number' name=`ingredients[${i}][quantity]` value=ingredient.quantity placeholder='Qty' min='0' step='any' class=invalid('quantity'))
+      input.form-control(id=`ingredient-${i}-quantity` type='number' name=`ingredients[${i}][quantity]` value=ingredient.quantity placeholder='Qty' min='0' step='any' class=invalid('quantity') aria-invalid=ariaInvalid(errors[key('quantity')]) aria-describedby=describedBy(errors[key('quantity')], key('quantity')))
       +fieldError(key('quantity'))
     .col-5.col-md-3
       label.visually-hidden(for=`ingredient-${i}-unit`) Unit
-      +unitSelect(ingredient.unit)(id=`ingredient-${i}-unit` name=`ingredients[${i}][unit]` class=invalid('unit'))
+      +unitSelect(ingredient.unit)(id=`ingredient-${i}-unit` name=`ingredients[${i}][unit]` class=invalid('unit') aria-invalid=ariaInvalid(errors[key('unit')]) aria-describedby=describedBy(errors[key('unit')], key('unit')))
       +fieldError(key('unit'))
     .col-2.col-md-1
       button.btn.btn-outline-danger.w-100.remove-ingredient(type='button' aria-label='Remove ingredient')
@@ -41,24 +41,24 @@ block content
         .col-lg-6
           .mb-3
             label.form-label(for='title') Title
-            input#title.form-control(type='text' name='title' value=recipe.title placeholder='Recipe title' maxlength='120' required class=invalid('title'))
+            input#title.form-control(type='text' name='title' value=recipe.title placeholder='Recipe title' maxlength='120' required class=invalid('title') aria-invalid=ariaInvalid(errors.title) aria-describedby=describedBy(errors.title, 'title'))
             +fieldError('title')
           .mb-3
             label.form-label(for='category_id') Category
-            select#category_id.form-select(name='category_id' required class=invalid('category_id'))
+            select#category_id.form-select(name='category_id' required class=invalid('category_id') aria-invalid=ariaInvalid(errors.category_id) aria-describedby=describedBy(errors.category_id, 'category_id'))
               option(value='' selected=!recipe.category_id) Select category
               each category in categories
                 option(value=category.id selected=String(category.id) === String(recipe.category_id))= category.name
             +fieldError('category_id')
           .mb-3
             label.form-label(for='description') Description
-            textarea#description.form-control(name='description' rows='3' maxlength='500' placeholder='Short description' class=invalid('description'))= recipe.description
+            textarea#description.form-control(name='description' rows='3' maxlength='500' placeholder='Short description' class=invalid('description') aria-invalid=ariaInvalid(errors.description) aria-describedby=describedBy(errors.description, 'description'))= recipe.description
             +fieldError('description')
           .row.g-3
             each field in [['prep_minutes', 'Prep (min)', 0], ['cook_minutes', 'Cook (min)', 0], ['servings', 'Servings', 1]]
               .col-4
                 label.form-label(for=field[0])= field[1]
-                input.form-control(id=field[0] type='number' name=field[0] value=recipe[field[0]] min=field[2] step='1' required class=invalid(field[0]))
+                input.form-control(id=field[0] type='number' name=field[0] value=recipe[field[0]] min=field[2] step='1' required class=invalid(field[0]) aria-invalid=ariaInvalid(errors[field[0]]) aria-describedby=describedBy(errors[field[0]], field[0]))
                 +fieldError(field[0])
 
         .col-lg-6
@@ -68,13 +68,13 @@ block content
               if recipe.image_path
                 img.img-thumbnail.mb-2.photo-preview(src=recipe.image_path alt=`Current photo of ${recipe.title}`)
               p.small.text-body-secondary.mb-2 JPG or PNG, max 2 MB
-              input#photo.form-control(type='file' name='photo' accept='image/jpeg,image/png' class=invalid('photo'))
+              input#photo.form-control(type='file' name='photo' accept='image/jpeg,image/png' class=invalid('photo') aria-invalid=ariaInvalid(errors.photo) aria-describedby=describedBy(errors.photo, 'photo'))
               +fieldError('photo')
               if recipe.image_path
                 p.small.text-body-secondary.mt-2.mb-0 Leave empty to keep the current photo.
           .mb-3
             label.form-label(for='instructions') Instructions
-            textarea#instructions.form-control(name='instructions' rows='9' placeholder='One step per line' required class=invalid('instructions'))= recipe.instructions
+            textarea#instructions.form-control(name='instructions' rows='9' placeholder='One step per line' required class=invalid('instructions') aria-invalid=ariaInvalid(errors.instructions) aria-describedby=describedBy(errors.instructions, 'instructions'))= recipe.instructions
             +fieldError('instructions')
 
       h2.h4.mt-4.mb-3 Ingredients

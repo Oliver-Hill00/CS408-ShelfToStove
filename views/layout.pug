@@ -9,8 +9,10 @@ html(lang='en')
     link(rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css')
     link(rel='stylesheet' href='/css/styles.css')
   body.d-flex.flex-column.min-vh-100
+    //- First thing a keyboard user tabs to: jumps past the navbar
+    a.visually-hidden-focusable.btn.btn-light.position-absolute.top-0.start-0.m-2(href='#main') Skip to main content
     include partials/header
-    main.flex-grow-1
+    main#main.flex-grow-1(tabindex='-1')
       block content
     include partials/footer
     script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js')

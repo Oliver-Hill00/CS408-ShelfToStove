@@ -6,16 +6,16 @@ mixin itemFields(prefix, values, errors)
   - const invalid = (field) => (errors[field] ? 'is-invalid' : undefined);
   .col-6.col-md-2
     label.form-label.small.fw-semibold(for=`${prefix}-quantity`) Quantity
-    input.form-control(id=`${prefix}-quantity` type='number' name='quantity' value=values.quantity min='0' step='any' placeholder='0' class=invalid('quantity'))
-    +errorText(errors.quantity)
+    input.form-control(id=`${prefix}-quantity` type='number' name='quantity' value=values.quantity min='0' step='any' placeholder='0' class=invalid('quantity') aria-invalid=ariaInvalid(errors.quantity) aria-describedby=describedBy(errors.quantity, `${prefix}-quantity`))
+    +errorText(errors.quantity, `${prefix}-quantity`)
   .col-6.col-md-2
     label.form-label.small.fw-semibold(for=`${prefix}-unit`) Unit
-    +unitSelect(values.unit)(id=`${prefix}-unit` name='unit' class=invalid('unit'))
-    +errorText(errors.unit)
+    +unitSelect(values.unit)(id=`${prefix}-unit` name='unit' class=invalid('unit') aria-invalid=ariaInvalid(errors.unit) aria-describedby=describedBy(errors.unit, `${prefix}-unit`))
+    +errorText(errors.unit, `${prefix}-unit`)
   .col-7.col-md-2
     label.form-label.small.fw-semibold(for=`${prefix}-expires`) Expires On
-    input.form-control(id=`${prefix}-expires` type='date' name='expires_on' value=values.expires_on class=invalid('expires_on'))
-    +errorText(errors.expires_on)
+    input.form-control(id=`${prefix}-expires` type='date' name='expires_on' value=values.expires_on class=invalid('expires_on') aria-invalid=ariaInvalid(errors.expires_on) aria-describedby=describedBy(errors.expires_on, `${prefix}-expires`))
+    +errorText(errors.expires_on, `${prefix}-expires`)
   .col-5.col-md-1
     .form-label.small.fw-semibold Staple
     .form-check.mt-2
@@ -34,23 +34,24 @@ block content
 
     form.card.card-body.bg-body-tertiary.mb-4(method='post' action='/pantry' novalidate aria-label='Add a pantry item')
       .row.g-2.align-items-start.ingredient-row
-        .col-12.col-md-4
+        .col-12.col-md-3
           label.form-label.small.fw-semibold(for='add-name') Ingredient
-          input#add-name.form-control.ingredient-name(type='text' name='name' value=add.values.name list='ingredient-names' autocomplete='off' maxlength='60' placeholder='Start typing an ingredient…' class=add.errors.name ? 'is-invalid' : undefined)
-          +errorText(add.errors.name)
+          input#add-name.form-control.ingredient-name(type='text' name='name' value=add.values.name list='ingredient-names' autocomplete='off' maxlength='60' placeholder='Start typing an ingredient…' class=add.errors.name ? 'is-invalid' : undefined aria-invalid=ariaInvalid(add.errors.name) aria-describedby=describedBy(add.errors.name, 'add-name'))
+          +errorText(add.errors.name, 'add-name')
         +itemFields('add', add.values, add.errors)
-        .col-12.col-md-1.d-grid
+        .col-12.col-md-2.d-grid
           span.form-label.small.d-none.d-md-block &nbsp;
-          button.btn.btn-primary(type='submit') Add Item
+          button.btn.btn-primary.text-nowrap(type='submit') Add Item
 
+    //- On phones the Unit and Staple columns fold into Quantity and Ingredient, so Edit and Delete stay on screen
     .table-responsive
       table.table.align-middle
         thead.table-light
           tr
             th(scope='col') Ingredient
             th(scope='col') Quantity
-            th(scope='col') Unit
-            th(scope='col') Staple
+            th.d-none.d-sm-table-cell(scope='col') Unit
+            th.d-none.d-sm-table-cell(scope='col') Staple
             th(scope='col') Expires On
             th.text-end(scope='col') Actions
         tbody
@@ -58,20 +59,27 @@ block content
             - const editing = Boolean(edit) && edit.id === item.id;
             - const values = editing ? edit.values : { quantity: item.quantity ?? '', unit: item.unit ?? '', expires_on: item.expires_on ?? '', is_staple: item.is_staple };
             tr
-              td= item.name
-              td= item.quantityText
-              td= item.unitText
-              td= item.is_staple ? 'Yes' : ''
-              td.text-nowrap
+              td
+                = item.name
+                if item.is_staple
+                  span.badge.text-bg-secondary.ms-1.d-sm-none Staple
+              td
+                = item.quantityText
+                if item.unit
+                  span.d-sm-none= ` ${item.unit}`
+              td.d-none.d-sm-table-cell= item.unitText
+              td.d-none.d-sm-table-cell= item.is_staple ? 'Yes' : ''
+              td.text-sm-nowrap
                 = item.expiresText
                 if item.expired
-                  span.badge.text-bg-danger.ms-2 Expired
+                  span.badge.text-bg-danger.ms-1 Expired
                 else if item.soon
-                  span.badge.text-bg-warning.ms-2 Soon
-              td.text-end.text-nowrap
-                button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target=`#edit-${item.id}` aria-expanded=editing ? 'true' : 'false' aria-controls=`edit-${item.id}`) Edit
-                form.d-inline.ms-1(method='post' action=`/pantry/${item.id}/delete` data-confirm=`Remove ${item.name} from your pantry?`)
-                  button.btn.btn-sm.btn-outline-danger(type='submit') Delete
+                  span.badge.text-bg-warning.ms-1 Soon
+              td
+                .d-flex.flex-column.flex-sm-row.gap-1.justify-content-end.align-items-end
+                  button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target=`#edit-${item.id}` aria-expanded=editing ? 'true' : 'false' aria-controls=`edit-${item.id}` aria-label=`Edit ${item.name}`) Edit
+                  form(method='post' action=`/pantry/${item.id}/delete` data-confirm=`Remove ${item.name} from your pantry?`)
+                    button.btn.btn-sm.btn-outline-danger(type='submit' aria-label=`Delete ${item.name}`) Delete
             tr.collapse(id=`edit-${item.id}` class=editing ? 'show' : undefined)
               td.bg-body-tertiary(colspan='6')
                 form(method='post' action=`/pantry/${item.id}/edit` novalidate aria-label=`Edit ${item.name}`)

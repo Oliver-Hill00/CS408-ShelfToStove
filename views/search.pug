@@ -9,22 +9,22 @@ block content
       .row.g-2.align-items-start
         .col-12.col-md-4
           label.form-label.small.fw-semibold(for='search-q') Keyword
-          input#search-q.form-control(type='search' name='q' value=values.q maxlength='120' placeholder='e.g. rice' class=errors.q ? 'is-invalid' : undefined)
+          input#search-q.form-control(type='search' name='q' value=values.q maxlength='120' placeholder='e.g. rice' class=errors.q ? 'is-invalid' : undefined aria-invalid=ariaInvalid(errors.q) aria-describedby=describedBy(errors.q, 'q'))
           if errors.q
-            .invalid-feedback.d-block= errors.q
+            .invalid-feedback.d-block(id=errorId('q'))= errors.q
         .col-6.col-md-3
           label.form-label.small.fw-semibold(for='search-category') Category
-          select#search-category.form-select(name='category' class=errors.category ? 'is-invalid' : undefined)
+          select#search-category.form-select(name='category' class=errors.category ? 'is-invalid' : undefined aria-invalid=ariaInvalid(errors.category) aria-describedby=describedBy(errors.category, 'category'))
             option(value='') Any
             each category in categories
               option(value=category.id selected=String(category.id) === values.category)= category.name
           if errors.category
-            .invalid-feedback.d-block= errors.category
+            .invalid-feedback.d-block(id=errorId('category'))= errors.category
         .col-6.col-md-2
           label.form-label.small.fw-semibold(for='search-max') Max Total Minutes
-          input#search-max.form-control(type='number' name='max' value=values.max min='0' step='1' placeholder='Any' class=errors.max ? 'is-invalid' : undefined)
+          input#search-max.form-control(type='number' name='max' value=values.max min='0' step='1' placeholder='Any' class=errors.max ? 'is-invalid' : undefined aria-invalid=ariaInvalid(errors.max) aria-describedby=describedBy(errors.max, 'max'))
           if errors.max
-            .invalid-feedback.d-block= errors.max
+            .invalid-feedback.d-block(id=errorId('max'))= errors.max
         .col-12.col-md-3
           span.form-label.small.d-none.d-md-inline-block &nbsp;
           .d-flex.gap-2
